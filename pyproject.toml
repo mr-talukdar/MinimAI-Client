@@ -1,0 +1,29 @@
+[project]
+name = "llm-client"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mr-talukdar", email = "buduman209@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+llm-client = "llm_client:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+[tool.pytest.ini_options]
+asyncio_mode="auto"
+asyncio_default_fixture_loop_scope = "function"
